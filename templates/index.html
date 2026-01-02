@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Automation</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+        .box {
+            width: 420px;
+            margin: 80px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h2 {
+            text-align: center;
+        }
+        select, input, button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 8px;
+        }
+        button {
+            background: green;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        .msg {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Inventory Automation</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="msg">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Select Company</label>
+        <select name="company" required>
+            <option value="parshwa">Parshwa International</option>
+            <option value="plastipack">Plastipack</option>
+            <option value="blowkings">BlowKings</option>
+        </select>
+
+        <label>Upload Stock File</label>
+        <input type="file" name="stock_file" required>
+
+        <label>Upload Inventory File</label>
+        <input type="file" name="inventory_file" required>
+
+        <button type="submit">Run Automation</button>
+
+    </form>
+</div>
+
+</body>
+</html>
